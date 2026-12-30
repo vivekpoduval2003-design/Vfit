@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Vfit</title>
+<meta name="claude:search" content="Vfit is a phone-friendly calorie, water and workout tracker with common Indian foods, custom recipes and a 365-day push-up challenge. A thali-style ring shows calories remaining or exceeded.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="icon.png"><meta name="apple-mobile-web-app-title" content="Vfit">
+<style>
+:root{--bg:#eef1ee;--c:#fff;--t:#17241d;--m:#5d6b63;--g:#1f7a4d;--y:#e5a00d;--r:#c0392b;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121a16;--c:#1c2721;--t:#eaf2ed;--m:#9aaba1;--g:#4cc084;--r:#ff7b6b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#121a16;--c:#1c2721;--t:#eaf2ed;--m:#9aaba1;--g:#4cc084;--r:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:16px system-ui,sans-serif}
+main{max-width:520px;margin:auto;padding:14px 14px 90px}h2{margin:6px 0 10px;font-size:22px}
+.k{background:var(--c);border-radius:16px;padding:14px;margin-bottom:12px}.m{color:var(--m);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two .k{margin:0 0 12px}b.n{display:block;font-size:26px}
+#ring{width:220px;height:220px;border-radius:50%;margin:auto;display:grid;place-items:center}
+#ring div{width:180px;height:180px;border-radius:50%;background:var(--c);display:grid;place-content:center;text-align:center}
+#ring b{font-size:42px}
+input,select,button{font:inherit;font-size:16px;padding:10px;border-radius:10px;border:1px solid var(--m);background:var(--c);color:var(--t);width:100%;margin-top:6px}
+button{background:var(--g);border:0;color:var(--bg);font-weight:600}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0}.row button{width:auto;margin:0;padding:5px 11px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+nav button{background:none;color:var(--m);font-size:13px;margin:0;padding:10px 0}nav .on{color:var(--g)}
+</style></head><body><main id="v"></main><nav id="nv"></nav>
+<script>
+const F="Roti/chapati:1 pc:100;Phulka:1 pc:70;Plain paratha:1 pc:180;Aloo paratha:1 pc:290;Paneer paratha:1 pc:320;Puri:1 pc:100;Bhatura:1 pc:300;Naan:1 pc:260;Butter naan:1 pc:320;Parotta:1 pc:260;Jowar roti:1 pc:110;Bajra roti:1 pc:120;Ragi mudde:1 ball:200;Cooked rice:1 cup:205;Brown rice:1 cup:215;Curd rice:1 cup:250;Lemon rice:1 cup:300;Tamarind rice:1 cup:320;Tomato rice:1 cup:280;Coconut rice:1 cup:340;Veg pulao:1 cup:250;Jeera rice:1 cup:260;Veg biryani:1 plate:400;Chicken biryani:1 plate:550;Mutton biryani:1 plate:600;Egg biryani:1 plate:480;Khichdi:1 cup:220;Ven pongal:1 cup:320;Sweet pongal:1 cup:380;Idli:1 pc:60;Plain dosa:1 pc:135;Masala dosa:1 pc:300;Rava dosa:1 pc:220;Uttapam:1 pc:200;Appam:1 pc:120;Idiyappam:1 pc:60;Puttu:1 cup:240;Upma:1 cup:250;Poha:1 cup:250;Rava kesari:1/2 cup:300;Medu vada:1 pc:140;Masala vada:1 pc:110;Sambar:1 cup:140;Rasam:1 cup:60;Coconut chutney:2 tbsp:90;Tomato chutney:2 tbsp:45;Toor dal:1 cup:200;Dal tadka:1 cup:230;Dal makhani:1 cup:330;Rajma curry:1 cup:240;Chole:1 cup:270;Kadhi:1 cup:180;Sundal:1 cup:220;Palak paneer:1 cup:300;Paneer butter masala:1 cup:400;Matar paneer:1 cup:300;Aloo gobi:1 cup:180;Aloo sabzi:1 cup:220;Bhindi fry:1 cup:180;Baingan bharta:1 cup:150;Mixed veg curry:1 cup:170;Cabbage poriyal:1 cup:120;Beans poriyal:1 cup:130;Avial:1 cup:200;Keerai kootu:1 cup:160;Veg kurma:1 cup:240;Chicken curry:1 cup:300;Butter chicken:1 cup:430;Chicken 65:100 g:290;Tandoori chicken:1 leg:260;Mutton curry:1 cup:380;Fish curry:1 cup:250;Fish fry:1 pc:200;Prawn masala:1 cup:270;Boiled egg:1 pc:75;Omelette:2 eggs:200;Egg curry:2 eggs:280;Paneer:100 g:290;Curd:1 cup:150;Buttermilk:1 glass:50;Sweet lassi:1 glass:220;Milk:1 glass:150;Tea with sugar:1 cup:90;Filter coffee:1 cup:100;Black coffee:1 cup:5;Tender coconut:1 pc:50;Lime juice sweet:1 glass:100;Samosa:1 pc:260;Onion pakora:100 g:320;Bajji:1 pc:100;Bonda:1 pc:160;Pani puri:6 pc:220;Bhel puri:1 plate:280;Pav bhaji:1 plate:450;Vada pav:1 pc:300;Dhokla:2 pc:160;Kachori:1 pc:250;Murukku:1 pc:100;Mixture:30 g:160;Veg noodles:1 plate:400;Gulab jamun:1 pc:150;Rasgulla:1 pc:125;Jalebi:1 pc:150;Laddu:1 pc:200;Mysore pak:1 pc:230;Barfi:1 pc:150;Payasam:1 cup:300;Gajar halwa:1/2 cup:280;Banana:1 pc:105;Apple:1 pc:95;Mango:1 pc:200;Guava:1 pc:60;Papaya:1 cup:60;Orange:1 pc:62;Grapes:1 cup:105;Watermelon:1 cup:46;Peanuts:30 g:170;Almonds:10 pc:70;Cashews:10 pc:90;Dates:2 pc:45;Jaggery:1 tbsp:60;Sugar:1 tsp:16;Ghee:1 tsp:45;Cooking oil:1 tsp:45;Raw rice:100 g:350;Atta:100 g:340;Raw dal:100 g:345;Onion:100 g:40;Tomato:100 g:20;Potato:100 g:77;Grated coconut:100 g:350".split(";").map(s=>s.split(":"));
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={goal:2000,wg:2500,h:0,w:0,days:{},custom:[]},tab="Home",ing=[];
+try{Object.assign(S,JSON.parse(localStorage.getItem("thali")))}catch(e){}
+const key=(d=new Date())=>d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate();
+const day=()=>S.days[key()]||(S.days[key()]={food:[],water:0,ex:[],done:0});
+function save(){try{localStorage.setItem("thali",JSON.stringify(S))}catch(e){}draw()}
+const foods=()=>S.custom.concat(F),sum=a=>Math.round(a.reduce((t,x)=>t+x.c,0));
+function push(){const n=new Date();if(n.getFullYear()<2027)return 0;return Math.round((Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())-Date.UTC(n.getFullYear(),0,0))/864e5)}
+const card=(h)=>'<div class="k">'+h+'</div>';
+const inp=(id,p,t="number",v="")=>`<input id="${id}" type="${t}" inputmode="${t=="number"?"decimal":"text"}" placeholder="${p}" aria-label="${p}" value="${v}">`;
+const btn=(t,f)=>`<button onclick="${f}">${t}</button>`;
+const list=(a,k)=>a.map((x,i)=>`<div class="row"><span>${E(x.n)}</span><span>${Math.round(x.c)} kcal ${btn("✕",`del('${k}',${i})`)}</span></div>`).join("")||'<p class="m">Nothing logged today.</p>';
+const opts=q=>foods().map((f,i)=>[f,i]).filter(([f])=>f[0].toLowerCase().includes(q.toLowerCase())).map(([f,i])=>`<option value="${i}">${E(f[0])} (${E(f[1])}, ${f[2]} kcal)</option>`).join("");
+function streak(){let n=0,d=new Date();if(!day().done)d.setDate(d.getDate()-1);while(S.days[key(d)]?.done){n++;d.setDate(d.getDate()-1)}return n}
+function draw(){const d=day(),e=sum(d.food),left=S.goal-e,p=push();let h=`<h2>${tab=="Home"?new Date().toDateString():tab}</h2>`;
+if(tab=="Home"){const pc=Math.min(100,e/S.goal*100),burn=sum(d.ex),bmi=S.h&&S.w?(S.w/(S.h/100)**2).toFixed(1):"–";
+h+=card(`<div id="ring" style="background:conic-gradient(var(${left<0?"--r":"--y"}) ${pc}%,var(--bg) 0)"><div><b style="color:var(${left<0?"--r":"--g"})">${Math.abs(left)}</b><span>kcal ${left<0?"exceeded":"remaining"}</span><span class="m">${e} eaten of ${S.goal}</span></div></div>`)+'<div class="two">'+[["Water",d.water+" ml","goal "+S.wg+" ml"],["Push-ups today",p||"Soon",p?(d.done?"Done":"Pending"):"Starts 1 Jan 2027"],["Burned",burn+" kcal","net "+(e-burn)+" kcal"],["Push-up streak",streak()+" days",""],["Weight",S.w?S.w+" kg":"–",""],["BMI",bmi,""]].map(x=>card(`<span class="m">${x[0]}</span><b class="n">${x[1]}</b><span class="m">${x[2]}</span>`)).join("")+'</div>'}
+if(tab=="Food"){h+=card(inp("q","Search food","text")+`<select id="f" onchange="pick()">${opts("")}</select>`+inp("qty","Servings","number",1)+inp("cal","kcal per serving (editable)","number",foods()[0][2])+btn("Add to today","addFood()"))+card(list(d.food,"food"))+card(`<b>Make a custom food</b>`+inp("cn","Dish name","text")+`<select id="is">${opts("")}</select>`+inp("iq","Servings of this ingredient")+btn("Add ingredient from list","addIng(1)")+inp("in","Or type an ingredient","text")+inp("ic","Its total kcal")+btn("Add typed ingredient","addIng(0)")+`<div id="il"></div>`+inp("sv","Dish makes how many servings?","number",1)+btn("Save custom food","saveFood()"))}
+if(tab=="Water")h+=card(`<b class="n">${d.water} / ${S.wg} ml</b><progress max="${S.wg}" value="${d.water}" style="width:100%"></progress>`+btn("Add 250 ml","water(250)")+btn("Add 500 ml","water(500)")+btn("Remove 250 ml","water(-250)"));
+if(tab=="Workout")h+=card(`<select id="ex">${[["Walking",3.5],["Running",8],["Cycling",6],["Strength training",5],["Yoga",3],["Skipping",10],["Push-ups",6]].map(x=>`<option value="${x[1]}">${x[0]}</option>`).join("")}</select>`+inp("min","Minutes")+btn("Log workout","addEx()")+'<p class="m">Calories burned are estimates based on your weight (60 kg if not set).</p>')+card(list(d.ex,"ex"));
+if(tab=="Challenge"){const all=Object.entries(S.days).filter(x=>x[1].done).length;h+=card(`<span class="m">Push-up 365</span><b class="n">${p?"Day "+p+": "+p+" push-ups":"Starts 1 January 2027"}</b>`+(p?btn(d.done?"Done today (tap to undo)":"Mark today done","toggle()"):"")+`<p>${all} days completed</p><p class="m">For reminders, add the calendar file to your iPhone. Build up gradually, split into sets, and stop if you feel pain.</p>`)}
+if(tab=="Settings")h=`<h2>Settings</h2>`+card([["goal","Daily calorie goal"],["wg","Water goal (ml)"],["h","Height (cm)"],["w","Weight (kg)"]].map(([k,l])=>`<label>${l}${inp(k,l,"number",S[k]||"")}</label>`).join("")+btn("Save settings","saveSet()"))+card(`<b>Backup</b><p class="m">Copy this text to Notes. Paste it back to restore.</p>${inp("bk","Backup text","text",E(JSON.stringify(S)))}`+btn("Restore from text","restore()"));
+$("v").innerHTML=h;$("nv").innerHTML=["Home","Food","Water","Workout","Challenge","Settings"].map(t=>`<button class="${t==tab?"on":""}" onclick="tab='${t}';draw()">${t=="Challenge"?"365":t=="Settings"?"Set":t}</button>`).join("");
+if(tab=="Food"){$("q").oninput=()=>{$("f").innerHTML=opts($("q").value);pick()};showIng()}}
+const num=i=>Math.max(0,+$(i).value||0);
+function pick(){const f=foods()[$("f").value];$("cal").value=f?f[2]:""}
+function addFood(){const f=foods()[$("f").value];if(!f||!num("qty"))return;day().food.push({n:f[0]+" × "+num("qty"),c:num("qty")*num("cal")});save()}
+function showIng(){$("il").innerHTML=ing.map(x=>`<div class="row"><span>${E(x.n)}</span><span>${Math.round(x.c)} kcal</span></div>`).join("")+(ing.length?`<b>Total ${sum(ing)} kcal</b>`:"")}
+function addIng(fromList){const f=foods()[$("is").value],x=fromList?{n:f[0],c:f[2]*num("iq")}:{n:$("in").value,c:num("ic")};if(x.n&&x.c){ing.push(x);showIng()}}
+function saveFood(){const n=$("cn").value.trim();if(!n||!ing.length)return;S.custom.unshift([n,"1 serving",Math.round(sum(ing)/(num("sv")||1))]);ing=[];save()}
+function water(v){day().water=Math.max(0,day().water+v);save()}
+function addEx(){const m=num("min");if(!m)return;day().ex.push({n:$("ex").selectedOptions[0].text+", "+m+" min",c:$("ex").value*(S.w||60)*m/60});save()}
+function del(k,i){day()[k].splice(i,1);save()}
+function toggle(){day().done^=1;save()}
+function saveSet(){S.goal=num("goal")||2000;S.wg=num("wg")||2500;S.h=num("h");S.w=num("w");tab="Home";save()}
+function restore(){try{const o=JSON.parse($("bk").value);if(o.days){S=o;save()}}catch(e){$("bk").value="That text is not a valid backup"}}
+draw();document.addEventListener("visibilitychange",()=>{if(!document.hidden)draw()});
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
+</script></body></html>
